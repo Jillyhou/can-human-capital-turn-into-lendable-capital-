@@ -1,0 +1,44 @@
+# Talent Credit Score — Universe Configuration
+
+universe:
+  country: "US"
+  exchanges: ["NYSE", "NASDAQ", "AMEX"]
+  min_market_cap_usd: 500000000  # $500M
+  min_employees: 500
+  sic_exclude: [49, 60, 61, 62, 63, 64, 65]  # Utilities + Financials
+  start_year: 2010
+  end_year: 2024
+
+time:
+  snapshots: ["03-31", "06-30", "09-30", "12-31"]
+  label_window_months: 12
+  label_created_offset_months: 13  # label locked at t+13
+  lookahead_buffer_days: 1
+
+features:
+  normalization: "cross_sectional_percentile"  # options: cross_sectional_percentile, zscore
+  missing_imputation: "univariate_mean_per_quarter"  # options: zero, mean, median
+
+model:
+  score_weights:
+    departure_intensity: 0.25
+    patent_breadth: 0.25
+    financial_control: 0.25  # placeholder for later sentiment / EMP
+    sentiment_proxy: 0.25   # placeholder; currently 8-K text tone
+  calibration_method: "isotonic"  # options: isotonic, logistic
+  min_training_events: 30  # require >=30 distress events before fitting
+
+backtest:
+  method: "expanding_window"
+  retrain_frequency: "annual"
+  train_start: "2010-01-01"
+  validation_start: "2020-01-01"
+  test_start: "2022-01-01"
+
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  external: "data/external"
+  outputs: "data/outputs"
+  cache: "data/cache"

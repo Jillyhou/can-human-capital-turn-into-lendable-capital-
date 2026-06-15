@@ -1,0 +1,13 @@
+{
+  "n_rows": 3784,
+  "n_companies": 86,
+  "full_auc": 0.8843,
+  "workforce_only_auc": 0.8441,
+  "financials_only_auc": 0.7073,
+  "additivity_gain": 0.0403,
+  "talent_score_coef": -1.612577,
+  "talent_score_se": 0.061671,
+  "talent_score_z": -26.148,
+  "talent_score_pvalue": 0.0,
+  "coefficient_significant_p01": true
+}

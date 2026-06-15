@@ -1,0 +1,42 @@
+{
+  "splits": {
+    "train": [
+      "2014Q1",
+      "2019Q4"
+    ],
+    "validation": [
+      "2020Q1",
+      "2021Q4"
+    ],
+    "test": [
+      "2022Q1",
+      "2024Q4"
+    ]
+  },
+  "metrics": {
+    "train": {
+      "n": 2064,
+      "positives": 984,
+      "auc": 0.872,
+      "lift": 1.9143
+    },
+    "validation": {
+      "n": 688,
+      "positives": 328,
+      "auc": 0.8618,
+      "lift": 1.7582
+    },
+    "test": {
+      "n": 1032,
+      "positives": 492,
+      "auc": 0.8716,
+      "lift": 1.9143
+    }
+  },
+  "portfolio_sharpe_test": {
+    "sharpe": 0.5865,
+    "expected_ls_quarterly_pct": 0.73,
+    "hit_rate": 0.5833,
+    "n_quarters": 12
+  }
+}

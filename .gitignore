@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/raw/8k/
+data/raw/prices.parquet
+data/raw/xbrl/
+data/raw/submissions/
+distress_labels_sec.csv
